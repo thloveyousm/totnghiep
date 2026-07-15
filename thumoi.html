@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fff6fb" />
+  <title>Thiệp mời Lễ tốt nghiệp HLU</title>
+
+  <!-- Có Internet thì dùng font này; mất mạng web vẫn chạy bằng font dự phòng -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --pink: #ef78a8;
+      --pink-dark: #c94f83;
+      --pink-soft: #fff0f7;
+      --cream: #fffaf5;
+      --red-hlu: #a71930;
+      --gold: #d8a94b;
+      --ink: #51384a;
+      --white: #ffffff;
+      --shadow: 0 20px 60px rgba(121, 55, 88, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--ink);
+      font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 10% 15%, rgba(255,255,255,.95) 0 70px, transparent 72px),
+        radial-gradient(circle at 90% 10%, rgba(255,219,235,.85) 0 100px, transparent 102px),
+        linear-gradient(145deg, #fff9fc 0%, #ffe8f3 48%, #fff6e8 100%);
+    }
+
+    button, a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .background-decor,
+    .petals {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .blob {
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(2px);
+      opacity: .55;
+      animation: floatBlob 9s ease-in-out infinite;
+    }
+
+    .blob.one {
+      width: 220px;
+      height: 220px;
+      top: 12%;
+      left: -80px;
+      background: #ffd3e6;
+    }
+
+    .blob.two {
+      width: 260px;
+      height: 260px;
+      right: -100px;
+      top: 55%;
+      background: #ffe2b8;
+      animation-delay: -3s;
+    }
+
+    @keyframes floatBlob {
+      50% { transform: translateY(-24px) scale(1.05); }
+    }
+
+    .petal {
+      position: absolute;
+      top: -40px;
+      font-size: 18px;
+      opacity: .75;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translate3d(var(--drift), 110vh, 0) rotate(720deg);
+      }
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 980px);
+      margin: 0 auto;
+      padding: 20px 16px 70px;
+    }
+
+    .top-tools {
+      display: flex;
+      justify-content: flex-end;
+      position: sticky;
+      top: 12px;
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    .music-btn {
+      pointer-events: auto;
+      border: 1px solid rgba(255,255,255,.8);
+      background: rgba(255,255,255,.78);
+      color: var(--pink-dark);
+      border-radius: 999px;
+      padding: 10px 15px;
+      font-weight: 700;
+      box-shadow: 0 8px 28px rgba(125, 58, 92, .15);
+      backdrop-filter: blur(12px);
+      cursor: pointer;
+    }
+
+    .hero {
+      min-height: 92vh;
+      display: grid;
+      place-items: center;
+      padding: 20px 0;
+    }
+
+    .envelope-stage {
+      width: min(92vw, 600px);
+      perspective: 1300px;
+    }
+
+    .envelope {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1.55;
+      cursor: pointer;
+      filter: drop-shadow(0 25px 35px rgba(128, 65, 95, .24));
+      transform-style: preserve-3d;
+    }
+
+    .envelope-base {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      border-radius: 24px;
+      background: linear-gradient(145deg, #ffe1ed, #fff3f8);
+      border: 2px solid rgba(255,255,255,.88);
+    }
+
+    .envelope-base::before,
+    .envelope-base::after {
+      content: "";
+      position: absolute;
+      bottom: -3%;
+      width: 71%;
+      height: 105%;
+      background: linear-gradient(145deg, #ffd2e4, #fff1f7);
+    }
+
+    .envelope-base::before {
+      left: -21%;
+      transform: rotate(38deg);
+      transform-origin: bottom left;
+    }
+
+    .envelope-base::after {
+      right: -21%;
+      transform: rotate(-38deg);
+      transform-origin: bottom right;
+    }
+
+    .letter-preview {
+      position: absolute;
+      z-index: -1;
+      width: 84%;
+      height: 88%;
+      left: 8%;
+      top: 5%;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      border-radius: 18px;
+      background: white;
+      border: 1px solid #f7ccde;
+      transition: transform 1s cubic-bezier(.2,.8,.2,1), z-index .2s;
+      box-shadow: 0 8px 30px rgba(104, 54, 80, .14);
+    }
+
+    .letter-preview h1 {
+      margin: 0;
+      font-family: "Great Vibes", cursive;
+      color: var(--red-hlu);
+      font-size: clamp(36px, 8vw, 68px);
+    }
+
+    .flap {
+      position: absolute;
+      z-index: 4;
+      inset: 0 0 auto;
+      height: 58%;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      background: linear-gradient(160deg, #ffc8df, #ffe8f2);
+      transform-origin: top;
+      transition: transform .8s cubic-bezier(.2,.8,.2,1);
+      backface-visibility: hidden;
+      border-radius: 24px 24px 0 0;
+    }
+
+    .seal {
+      position: absolute;
+      z-index: 6;
+      left: 50%;
+      top: 50%;
+      width: 84px;
+      height: 84px;
+      transform: translate(-50%, -50%);
+      border: 0;
+      border-radius: 50%;
+      color: white;
+      background:
+        radial-gradient(circle at 34% 27%, #ffabc9 0 8%, transparent 9%),
+        linear-gradient(145deg, #df6698, #b94174);
+      box-shadow:
+        inset 0 0 0 5px rgba(255,255,255,.18),
+        0 10px 22px rgba(139, 45, 89, .28);
+      cursor: pointer;
+      transition: transform .35s ease, opacity .35s;
+    }
+
+    .seal span {
+      display: block;
+      font-size: 30px;
+      line-height: 1;
+    }
+
+    .seal small {
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      font-weight: 800;
+    }
+
+    .tap-hint {
+      margin: 22px 0 0;
+      text-align: center;
+      font-weight: 700;
+      color: #9c5576;
+      animation: pulse 1.6s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      50% { opacity: .55; transform: translateY(3px); }
+    }
+
+    .envelope.open .flap {
+      transform: rotateX(180deg);
+      z-index: 0;
+    }
+
+    .envelope.open .letter-preview {
+      z-index: 5;
+      transform: translateY(-45%);
+    }
+
+    .envelope.open .seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(.4);
+      pointer-events: none;
+    }
+
+    .invitation {
+      display: none;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: .8s ease;
+    }
+
+    .invitation.show {
+      display: block;
+    }
+
+    .invitation.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    .card {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(28px, 6vw, 62px);
+      border-radius: 34px;
+      background: rgba(255,255,255,.9);
+      border: 1px solid rgba(255,255,255,.92);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+    }
+
+    .card::before,
+    .card::after {
+      content: "✦";
+      position: absolute;
+      color: #f0aac7;
+      font-size: 70px;
+      opacity: .28;
+    }
+
+    .card::before { top: 8px; left: 22px; }
+    .card::after { right: 24px; bottom: 8px; }
+
+    .school-badge {
+      width: 100px;
+      height: 100px;
+      margin: 0 auto 18px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: white;
+      background: linear-gradient(145deg, #b51e39, #7e0f25);
+      box-shadow: inset 0 0 0 5px #fff, 0 0 0 2px #c79c42, 0 12px 30px rgba(137, 18, 46, .24);
+      text-align: center;
+      font-weight: 800;
+    }
+
+    .school-badge span {
+      display: block;
+      font-size: 23px;
+      line-height: 1;
+    }
+
+    .school-badge small {
+      display: block;
+      margin-top: 5px;
+      font-size: 8px;
+      letter-spacing: 1px;
+    }
+
+    .eyebrow {
+      margin: 0;
+      text-align: center;
+      color: var(--red-hlu);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+    }
+
+    .script-title {
+      margin: 8px 0 -4px;
+      text-align: center;
+      color: var(--pink-dark);
+      font-family: "Great Vibes", cursive;
+      font-size: clamp(48px, 10vw, 88px);
+      font-weight: 400;
+      line-height: 1.05;
+    }
+
+    .graduate-name {
+      margin: 0;
+      text-align: center;
+      color: var(--red-hlu);
+      font-size: clamp(25px, 5vw, 42px);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+    }
+
+    .cap {
+      display: block;
+      margin: 16px auto 8px;
+      text-align: center;
+      font-size: 56px;
+      filter: drop-shadow(0 8px 10px rgba(75, 37, 56, .15));
+      animation: capFloat 2.8s ease-in-out infinite;
+    }
+
+    @keyframes capFloat {
+      50% { transform: translateY(-8px) rotate(-3deg); }
+    }
+
+    .intro {
+      max-width: 680px;
+      margin: 20px auto 30px;
+      text-align: center;
+      font-size: clamp(15px, 2.5vw, 18px);
+      line-height: 1.85;
+    }
+
+    .intro strong {
+      color: var(--red-hlu);
+    }
+
+    .details {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 28px 0;
+    }
+
+    .detail {
+      min-height: 145px;
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border-radius: 22px;
+      background: linear-gradient(145deg, #fff7fb, #fff9f1);
+      border: 1px solid #f7d9e6;
+    }
+
+    .detail .icon {
+      font-size: 30px;
+      margin-bottom: 9px;
+    }
+
+    .detail b {
+      color: var(--pink-dark);
+      margin-bottom: 5px;
+    }
+
+    .detail span {
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .countdown-wrap {
+      margin: 28px 0;
+      padding: 25px 16px;
+      border-radius: 24px;
+      color: white;
+      background: linear-gradient(135deg, #bd2445, #db648e);
+      box-shadow: 0 14px 30px rgba(163, 31, 70, .22);
+    }
+
+    .countdown-title {
+      margin: 0 0 15px;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      text-align: center;
+    }
+
+    .time-box {
+      padding: 12px 6px;
+      border-radius: 16px;
+      background: rgba(255,255,255,.16);
+      border: 1px solid rgba(255,255,255,.22);
+    }
+
+    .time-box strong {
+      display: block;
+      font-size: clamp(24px, 5vw, 38px);
+    }
+
+    .time-box small {
+      opacity: .9;
+    }
+
+    .message {
+      margin: 30px auto 24px;
+      max-width: 680px;
+      text-align: center;
+      line-height: 1.8;
+      font-style: italic;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 12px 20px;
+      border: 0;
+      border-radius: 999px;
+      font: inherit;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .btn-primary {
+      color: white;
+      background: linear-gradient(135deg, #c22348, #e56898);
+      box-shadow: 0 10px 24px rgba(183, 42, 91, .22);
+    }
+
+    .btn-light {
+      color: var(--pink-dark);
+      background: #fff0f7;
+      border: 1px solid #f5c8dc;
+    }
+
+    .footer-note {
+      margin-top: 32px;
+      text-align: center;
+      color: #9a667f;
+      font-size: 13px;
+    }
+
+    .heart-burst {
+      position: fixed;
+      z-index: 999;
+      pointer-events: none;
+      font-size: 20px;
+      animation: burst 1.2s ease-out forwards;
+    }
+
+    @keyframes burst {
+      from {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(.3);
+      }
+      to {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(1.6) rotate(var(--r));
+      }
+    }
+
+    @media (max-width: 680px) {
+      .page { padding-inline: 12px; }
+      .hero { min-height: 82vh; }
+      .details { grid-template-columns: 1fr; }
+      .detail { min-height: 115px; }
+      .card { border-radius: 26px; }
+      .countdown { gap: 6px; }
+      .time-box { border-radius: 12px; }
+      .time-box small { font-size: 11px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+
+    /* ===== HỘP GỬI VÀ HIỂN THỊ LỜI CHÚC ===== */
+    .wishes-section {
+      margin-top: 34px;
+      padding-top: 28px;
+      border-top: 1px dashed #efbfd4;
+    }
+
+    .wishes-heading {
+      margin: 0 0 6px;
+      text-align: center;
+      color: var(--red-hlu);
+      font-size: clamp(22px, 4vw, 30px);
+    }
+
+    .wishes-subtitle {
+      margin: 0 0 18px;
+      text-align: center;
+      color: #987086;
+      font-size: 14px;
+    }
+
+    .wishes-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .wish-card {
+      position: relative;
+      min-height: 125px;
+      padding: 18px;
+      overflow: hidden;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #fff7fb, #fffaf4);
+      border: 1px solid #f4cedf;
+      box-shadow: 0 8px 24px rgba(120, 61, 90, .08);
+    }
+
+    .wish-card::after {
+      content: "♡";
+      position: absolute;
+      right: 12px;
+      bottom: -10px;
+      color: #f4c3d7;
+      font-size: 54px;
+      transform: rotate(-12deg);
+    }
+
+    .wish-author {
+      position: relative;
+      z-index: 1;
+      margin: 0 0 8px;
+      color: var(--pink-dark);
+      font-weight: 800;
+    }
+
+    .wish-content {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      line-height: 1.65;
+      font-size: 14px;
+    }
+
+    .wish-time {
+      position: relative;
+      z-index: 1;
+      display: block;
+      margin-top: 10px;
+      color: #aa8296;
+      font-size: 11px;
+    }
+
+    .wishes-status {
+      grid-column: 1 / -1;
+      padding: 18px;
+      text-align: center;
+      color: #987086;
+      border-radius: 18px;
+      background: #fff8fb;
+    }
+
+    .modal {
+      position: fixed;
+      z-index: 1000;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(63, 34, 51, .48);
+      backdrop-filter: blur(8px);
+    }
+
+    .modal.show { display: flex; }
+
+    .modal-panel {
+      position: relative;
+      width: min(100%, 500px);
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 28px;
+      border-radius: 28px;
+      background: linear-gradient(145deg, #ffffff, #fff7fb);
+      box-shadow: 0 28px 80px rgba(68, 30, 49, .32);
+      animation: modalIn .28s ease-out;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(18px) scale(.96); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 38px;
+      height: 38px;
+      border: 0;
+      border-radius: 50%;
+      color: #98506f;
+      background: #fff0f7;
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    .modal-title {
+      margin: 0 35px 7px 0;
+      color: var(--red-hlu);
+      font-size: 26px;
+    }
+
+    .modal-desc {
+      margin: 0 0 20px;
+      color: #947085;
+      line-height: 1.55;
+    }
+
+    .form-group { margin-bottom: 15px; }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 7px;
+      color: #70495e;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .form-control {
+      width: 100%;
+      border: 1px solid #eec7d9;
+      border-radius: 15px;
+      padding: 13px 14px;
+      outline: none;
+      background: white;
+      color: var(--ink);
+      font: inherit;
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    .form-control:focus {
+      border-color: var(--pink);
+      box-shadow: 0 0 0 4px rgba(239, 120, 168, .14);
+    }
+
+    textarea.form-control {
+      min-height: 130px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    .char-count {
+      display: block;
+      margin-top: 5px;
+      text-align: right;
+      color: #a98295;
+      font-size: 11px;
+    }
+
+    .form-message {
+      min-height: 22px;
+      margin: 8px 0 0;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .form-message.error { color: #b51e39; }
+    .form-message.success { color: #27805a; }
+
+    .submit-wish {
+      width: 100%;
+      margin-top: 6px;
+    }
+
+    .submit-wish:disabled {
+      opacity: .65;
+      cursor: wait;
+      transform: none;
+    }
+
+    @media (max-width: 680px) {
+      .wishes-list { grid-template-columns: 1fr; }
+      .modal-panel { padding: 24px 18px; border-radius: 23px; }
+    }
+
+  </style>
+</head>
+
+<body>
+  <div class="background-decor">
+    <div class="blob one"></div>
+    <div class="blob two"></div>
+  </div>
+  <div class="petals" id="petals"></div>
+
+  <!-- Đặt file nhạc tên nhac.mp3 cùng thư mục với index.html -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="nhac.mp3" type="audio/mpeg">
+  </audio>
+
+  <main class="page">
+    <div class="top-tools">
+      <button class="music-btn" id="musicBtn" type="button">♫ Bật nhạc</button>
+    </div>
+
+    <section class="hero" id="hero">
+      <div class="envelope-stage">
+        <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Mở thiệp mời">
+          <div class="letter-preview">
+            <div>
+              <div style="font-size:44px">🎓</div>
+              <h1>Graduation Day</h1>
+              <p style="margin:4px 0 0;font-weight:700;color:#a71930">HLU • 2026</p>
+            </div>
+          </div>
+          <div class="envelope-base"></div>
+          <div class="flap"></div>
+          <button class="seal" type="button" aria-label="Mở thiệp">
+            <span>♥</span>
+            <small>Open me</small>
+          </button>
+        </div>
+        <p class="tap-hint" id="tapHint">Chạm vào phong bì để mở thiệp ✨</p>
+      </div>
+    </section>
+
+    <section class="invitation" id="invitation">
+      <article class="card">
+        <div class="school-badge">
+          <div>
+            <span>HLU</span>
+            <small>LAW UNIVERSITY</small>
+          </div>
+        </div>
+
+        <p class="eyebrow">Trân trọng kính mời bạn đến dự</p>
+        <h1 class="script-title">Lễ tốt nghiệp</h1>
+        <h2 class="graduate-name" id="graduateName">TRẦN HIẾU</h2>
+        <span class="cap">🎓</span>
+
+        <p class="intro">
+          Sau những tháng năm miệt mài cùng giảng đường và những trang giáo trình,
+          mình đã chính thức chạm tới một cột mốc thật đẹp. Sự hiện diện của
+          <strong>bạn</strong> sẽ làm ngày vui này trở nên trọn vẹn và đáng nhớ hơn rất nhiều.
+        </p>
+
+        <div class="details">
+          <div class="detail">
+            <div class="icon">📅</div>
+            <b>Thời gian</b>
+            <span id="dateText">08:00 • Chủ nhật<br>26 tháng 07 năm 2026</span>
+          </div>
+
+          <div class="detail">
+            <div class="icon">🏛️</div>
+            <b>Địa điểm</b>
+            <span id="locationText">Trường Đại học Luật Hà Nội<br>87 Nguyễn Chí Thanh, Hà Nội</span>
+          </div>
+
+          <div class="detail">
+            <div class="icon">📸</div>
+            <b>Gặp gỡ & chụp ảnh</b>
+            <span id="photoText">Sau buổi lễ<br>tại khuôn viên trường</span>
+          </div>
+        </div>
+
+        <div class="countdown-wrap">
+          <p class="countdown-title">Cùng đếm ngược đến ngày đặc biệt nhé!</p>
+          <div class="countdown" aria-label="Đếm ngược">
+            <div class="time-box"><strong id="days">00</strong><small>Ngày</small></div>
+            <div class="time-box"><strong id="hours">00</strong><small>Giờ</small></div>
+            <div class="time-box"><strong id="minutes">00</strong><small>Phút</small></div>
+            <div class="time-box"><strong id="seconds">00</strong><small>Giây</small></div>
+          </div>
+        </div>
+
+        <p class="message">
+          “Thanh xuân có thể khép lại ở giảng đường, nhưng những kỷ niệm đẹp
+          sẽ luôn ở lại. Hẹn gặp bạn trong ngày mình khoác lên chiếc áo cử nhân!”
+        </p>
+
+        <div class="actions">
+          <a class="btn btn-primary" id="mapBtn" href="https://maps.google.com/?q=Trường+Đại+học+Luật+Hà+Nội" target="_blank" rel="noopener">
+            📍 Xem chỉ đường
+          </a>
+          <button class="btn btn-light" id="wishBtn" type="button">💌 Gửi lời chúc</button>
+        </div>
+
+        <section class="wishes-section" aria-labelledby="wishesHeading">
+          <h3 class="wishes-heading" id="wishesHeading">Những lời chúc yêu thương 💗</h3>
+          <p class="wishes-subtitle">Lời chúc của mọi người sẽ được lưu lại tại đây.</p>
+          <div class="wishes-list" id="wishesList">
+            <div class="wishes-status">Đang tải những lời chúc dễ thương...</div>
+          </div>
+        </section>
+
+        <p class="footer-note">
+          Dress code gợi ý: Trắng • Hồng pastel • Đỏ đô<br>
+          Rất mong được gặp bạn trong ngày đặc biệt này ♡
+        </p>
+      </article>
+    </section>
+  </main>
+
+    <div class="modal" id="wishModal" role="dialog" aria-modal="true" aria-labelledby="wishModalTitle">
+      <div class="modal-panel">
+        <button class="modal-close" id="closeWishModal" type="button" aria-label="Đóng">×</button>
+        <h2 class="modal-title" id="wishModalTitle">Gửi lời chúc đến Hiếu 💌</h2>
+        <p class="modal-desc">Hãy để lại tên và vài lời thật dễ thương. Lời chúc sẽ hiện trên thiệp và được lưu vào bảng tính.</p>
+
+        <form id="wishForm">
+          <div class="form-group">
+            <label for="guestName">Tên của bạn</label>
+            <input class="form-control" id="guestName" name="name" type="text" maxlength="50" placeholder="Ví dụ: Nguyễn Minh Anh" autocomplete="name" required>
+          </div>
+
+          <div class="form-group">
+            <label for="wishContent">Lời chúc</label>
+            <textarea class="form-control" id="wishContent" name="wish" maxlength="500" placeholder="Chúc bạn luôn thành công, hạnh phúc và thật rực rỡ trên hành trình mới..." required></textarea>
+            <small class="char-count"><span id="wishCharCount">0</span>/500 ký tự</small>
+          </div>
+
+          <!-- Trường chống bot đơn giản, người dùng bình thường không nhìn thấy -->
+          <input id="websiteField" name="website" type="text" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+
+          <button class="btn btn-primary submit-wish" id="submitWishBtn" type="submit">💗 Gửi lời chúc</button>
+          <p class="form-message" id="wishFormMessage" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+
+
+  <script>
+    /* =========================================================
+       CHỈNH THÔNG TIN THIỆP TẠI ĐÂY
+       ========================================================= */
+    const invitationData = {
+      graduateName: "TRẦN HIẾU",
+      eventTime: "2026-07-26T08:00:00+07:00",
+      dateHtml: "08:00 • Chủ nhật<br>26 tháng 07 năm 2026",
+      locationHtml: "Trường Đại học Luật Hà Nội<br>87 Nguyễn Chí Thanh, Hà Nội",
+      photoHtml: "Sau buổi lễ<br>tại khuôn viên trường",
+      mapLink: "https://maps.google.com/?q=Trường+Đại+học+Luật+Hà+Nội",
+
+      // Dán URL ứng dụng web Google Apps Script vào giữa hai dấu ngoặc kép.
+      // Ví dụ: https://script.google.com/macros/s/AKfycb.../exec
+      wishesApiUrl: "script.google.com/macros/s/AKfycbw5bzoq6-oxfjhe2alNy3WajzG8O19MQP6vxWOyYQRch7W2iTDMGw0qP3t4aMC1s4zxTA/exec"
+    };
+
+    const envelope = document.getElementById("envelope");
+    const invitation = document.getElementById("invitation");
+    const tapHint = document.getElementById("tapHint");
+    const music = document.getElementById("bgMusic");
+    const musicBtn = document.getElementById("musicBtn");
+    const wishBtn = document.getElementById("wishBtn");
+    const wishModal = document.getElementById("wishModal");
+    const closeWishModal = document.getElementById("closeWishModal");
+    const wishForm = document.getElementById("wishForm");
+    const guestName = document.getElementById("guestName");
+    const wishContent = document.getElementById("wishContent");
+    const wishCharCount = document.getElementById("wishCharCount");
+    const wishFormMessage = document.getElementById("wishFormMessage");
+    const submitWishBtn = document.getElementById("submitWishBtn");
+    const wishesList = document.getElementById("wishesList");
+
+    document.getElementById("graduateName").textContent = invitationData.graduateName;
+    document.getElementById("dateText").innerHTML = invitationData.dateHtml;
+    document.getElementById("locationText").innerHTML = invitationData.locationHtml;
+    document.getElementById("photoText").innerHTML = invitationData.photoHtml;
+    document.getElementById("mapBtn").href = invitationData.mapLink;
+
+    let opened = false;
+
+    function openInvitation() {
+      if (opened) return;
+      opened = true;
+      envelope.classList.add("open");
+      tapHint.textContent = "Một điều thật dễ thương đang chờ bạn... 💗";
+      createHeartBurst(window.innerWidth / 2, window.innerHeight / 2);
+
+      setTimeout(() => {
+        document.getElementById("hero").style.display = "none";
+        invitation.classList.add("show");
+
+        requestAnimationFrame(() => {
+          invitation.classList.add("visible");
+          invitation.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      }, 1350);
+
+      music.play().then(() => {
+        musicBtn.textContent = "♫ Tắt nhạc";
+      }).catch(() => {
+        musicBtn.textContent = "♫ Bật nhạc";
+      });
+    }
+
+    envelope.addEventListener("click", openInvitation);
+    envelope.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openInvitation();
+      }
+    });
+
+    musicBtn.addEventListener("click", () => {
+      if (music.paused) {
+        music.play().then(() => {
+          musicBtn.textContent = "♫ Tắt nhạc";
+        }).catch(() => {
+          alert("Bạn hãy đặt file nhạc tên “nhac.mp3” cùng thư mục với file index.html nhé!");
+        });
+      } else {
+        music.pause();
+        musicBtn.textContent = "♫ Bật nhạc";
+      }
+    });
+
+    function updateCountdown() {
+      const target = new Date(invitationData.eventTime).getTime();
+      const now = Date.now();
+      const distance = target - now;
+
+      if (distance <= 0) {
+        document.querySelector(".countdown-title").textContent = "Ngày đặc biệt đã đến rồi! 🎉";
+        ["days", "hours", "minutes", "seconds"].forEach(id => {
+          document.getElementById(id).textContent = "00";
+        });
+        return;
+      }
+
+      const day = Math.floor(distance / 86400000);
+      const hour = Math.floor((distance % 86400000) / 3600000);
+      const minute = Math.floor((distance % 3600000) / 60000);
+      const second = Math.floor((distance % 60000) / 1000);
+
+      document.getElementById("days").textContent = String(day).padStart(2, "0");
+      document.getElementById("hours").textContent = String(hour).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(minute).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(second).padStart(2, "0");
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    function createPetals() {
+      const container = document.getElementById("petals");
+      const symbols = ["🌸", "♡", "✦", "❀"];
+
+      for (let i = 0; i < 24; i++) {
+        const petal = document.createElement("span");
+        petal.className = "petal";
+        petal.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        petal.style.left = Math.random() * 100 + "vw";
+        petal.style.animationDuration = 8 + Math.random() * 9 + "s";
+        petal.style.animationDelay = -Math.random() * 15 + "s";
+        petal.style.setProperty("--drift", (Math.random() * 180 - 90) + "px");
+        petal.style.fontSize = 11 + Math.random() * 15 + "px";
+        container.appendChild(petal);
+      }
+    }
+
+    function createHeartBurst(x, y) {
+      const icons = ["💗", "✨", "🌸", "♡"];
+
+      for (let i = 0; i < 18; i++) {
+        const item = document.createElement("span");
+        item.className = "heart-burst";
+        item.textContent = icons[Math.floor(Math.random() * icons.length)];
+        item.style.left = x + "px";
+        item.style.top = y + "px";
+        item.style.setProperty("--x", (Math.random() * 260 - 130) + "px");
+        item.style.setProperty("--y", (Math.random() * 260 - 130) + "px");
+        item.style.setProperty("--r", (Math.random() * 360) + "deg");
+        item.style.animationDelay = Math.random() * .18 + "s";
+        document.body.appendChild(item);
+        setTimeout(() => item.remove(), 1500);
+      }
+    }
+
+    function apiIsConfigured() {
+      return invitationData.wishesApiUrl &&
+        invitationData.wishesApiUrl.startsWith("https://script.google.com/");
+    }
+
+    function openWishModal() {
+      wishModal.classList.add("show");
+      document.body.style.overflow = "hidden";
+      wishFormMessage.textContent = "";
+      setTimeout(() => guestName.focus(), 100);
+    }
+
+    function hideWishModal() {
+      wishModal.classList.remove("show");
+      document.body.style.overflow = "";
+    }
+
+    wishBtn.addEventListener("click", openWishModal);
+    closeWishModal.addEventListener("click", hideWishModal);
+
+    wishModal.addEventListener("click", (event) => {
+      if (event.target === wishModal) hideWishModal();
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && wishModal.classList.contains("show")) {
+        hideWishModal();
+      }
+    });
+
+    wishContent.addEventListener("input", () => {
+      wishCharCount.textContent = wishContent.value.length;
+    });
+
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>'"]/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        "'": "&#39;",
+        '"': "&quot;"
+      })[char]);
+    }
+
+    function formatWishTime(value) {
+      const date = new Date(value);
+      if (Number.isNaN(date.getTime())) return "";
+      return new Intl.DateTimeFormat("vi-VN", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      }).format(date);
+    }
+
+    function renderWishes(items) {
+      if (!Array.isArray(items) || items.length === 0) {
+        wishesList.innerHTML = '<div class="wishes-status">Hãy là người đầu tiên gửi lời chúc nhé! 💌</div>';
+        return;
+      }
+
+      wishesList.innerHTML = items.map(item => `
+        <article class="wish-card">
+          <h4 class="wish-author">${escapeHtml(item.name)}</h4>
+          <p class="wish-content">${escapeHtml(item.wish)}</p>
+          <time class="wish-time">${escapeHtml(formatWishTime(item.timestamp))}</time>
+        </article>
+      `).join("");
+    }
+
+    async function loadWishes() {
+      if (!apiIsConfigured()) {
+        wishesList.innerHTML = '<div class="wishes-status">Chưa kết nối Google Sheets. Hãy dán URL Apps Script vào biến <b>wishesApiUrl</b>.</div>';
+        return;
+      }
+
+      try {
+        const response = await fetch(invitationData.wishesApiUrl + "?action=list&t=" + Date.now(), {
+          method: "GET",
+          cache: "no-store"
+        });
+        if (!response.ok) throw new Error("Không tải được lời chúc");
+        const data = await response.json();
+        if (!data.success) throw new Error(data.message || "Có lỗi xảy ra");
+        renderWishes(data.wishes || []);
+      } catch (error) {
+        wishesList.innerHTML = '<div class="wishes-status">Không thể tải lời chúc lúc này. Vui lòng thử lại sau.</div>';
+        console.error(error);
+      }
+    }
+
+    wishForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const name = guestName.value.trim();
+      const wish = wishContent.value.trim();
+      const website = document.getElementById("websiteField").value;
+
+      wishFormMessage.className = "form-message";
+      wishFormMessage.textContent = "";
+
+      if (!name || !wish) {
+        wishFormMessage.classList.add("error");
+        wishFormMessage.textContent = "Bạn hãy nhập đầy đủ tên và lời chúc nhé.";
+        return;
+      }
+
+      if (!apiIsConfigured()) {
+        wishFormMessage.classList.add("error");
+        wishFormMessage.textContent = "Trang web chưa được kết nối với Google Sheets.";
+        return;
+      }
+
+      submitWishBtn.disabled = true;
+      submitWishBtn.textContent = "Đang gửi lời chúc...";
+
+      try {
+        const body = new URLSearchParams({ name, wish, website });
+        const response = await fetch(invitationData.wishesApiUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+          body
+        });
+        if (!response.ok) throw new Error("Gửi thất bại");
+        const data = await response.json();
+        if (!data.success) throw new Error(data.message || "Gửi thất bại");
+
+        wishFormMessage.classList.add("success");
+        wishFormMessage.textContent = "Lời chúc đã được gửi thành công! 💗";
+        const rect = submitWishBtn.getBoundingClientRect();
+        createHeartBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+
+        wishForm.reset();
+        wishCharCount.textContent = "0";
+        await loadWishes();
+
+        setTimeout(hideWishModal, 1200);
+      } catch (error) {
+        wishFormMessage.classList.add("error");
+        wishFormMessage.textContent = "Chưa gửi được lời chúc. Bạn vui lòng thử lại.";
+        console.error(error);
+      } finally {
+        submitWishBtn.disabled = false;
+        submitWishBtn.textContent = "💗 Gửi lời chúc";
+      }
+    });
+
+    loadWishes();
+
+    document.addEventListener("click", (event) => {
+      if (opened && !event.target.closest("a, button")) {
+        createHeartBurst(event.clientX, event.clientY);
+      }
+    });
+
+    createPetals();
+  </script>
+</body>
+</html>
